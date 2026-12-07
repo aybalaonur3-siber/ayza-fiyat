@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayza Fiyat Listesi</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE quiet working tool  IDEA boutique price ledger in a wine-lined gold-lid box
+   PICTURE the list itself, prices large  COLOUR wine, white, gold
+   TYPE Bodoni Moda + Figtree  LAYOUT wine search band, then one ruled list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0d13);--ink:light-dark(#2b0d19,#f6e9ed);--mut:light-dark(#755662,#c3a3ae);--line:light-dark(#ecdfe3,#40242f);--tint:light-dark(#faf3f5,#281520);--wine:light-dark(#5a1230,#4a0f28);--act:light-dark(#7a1b43,#f0a9c2);--gold:#e3c27d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:940px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border-radius:4px;border:1px solid var(--line);background:none;padding:0 16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--wine);color:#fff;padding:22px 0 18px}
+h1{font:500 32px/1.05 'Bodoni Moda',Georgia,serif;margin:0 0 14px}
+#q{width:100%;height:56px;border:0;border-radius:4px;padding:0 18px;font-size:18px;background:#fff;color:#2b0d19}
+#q::placeholder{color:#755662}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.tabs button{border:0;border-radius:0;padding:0;color:#f1d5de}
+.tabs button[aria-pressed=true]{color:#fff;font-weight:600;box-shadow:inset 0 -2px var(--gold)}
+</style>
+<style>
+#setup{padding-block:28px 80px;max-width:720px}#setup ol{padding-left:1.3em}#setup li{margin-bottom:26px}#setup h2{font:500 26px/1.15 'Bodoni Moda',Georgia,serif;margin:0 0 6px}
+#setup label{max-width:420px}#setup pre{background:var(--tint);padding:12px;overflow-x:auto;font-size:13px}#setup p{margin:6px 0 10px}#msg{font-weight:600}
+</style>
+<header><div class="w"><h1>Ayza Fiyat Listesi</h1>
+<input id="q" type="search" aria-label="Ürün ara" placeholder="Ürün ara: fular, jade, ışıltı…" autocomplete="off">
+<div class="tabs" id="tabs"></div></div></header>
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:10px;color:var(--mut);font-size:14px}
+.row,.hd{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 7.5rem;gap:12px;align-items:center}
+.hd{font-size:14px;color:var(--mut);border-bottom:1px solid var(--ink);padding:4px 0}
+.row{width:100%;border:0;border-radius:0;text-align:left;padding:11px 0}
+.row b{font-weight:500;display:block}.row small{color:var(--mut);font-size:14px;display:block}
+.row .s{font-size:19px;font-weight:600}.row .p{color:var(--mut)}
+.it{border-bottom:1px solid var(--line)}
+@media(hover:hover){.row:hover b{color:var(--act)}}
+.it.open{background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -16px)}
+.d{padding:4px 0 20px;display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;align-items:start}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 0;border-bottom:1px solid var(--line);font-weight:400;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;padding-left:12px}
+tfoot td{font-weight:600}h3{font-size:16px;font-weight:600;margin:0 0 4px}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.pri{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:600}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:16px 0}
+form .full{grid-column:1/-1}label{display:block;font-size:14px;color:var(--mut)}
+label input,label select{display:block;width:100%;height:44px;border:1px solid var(--mut);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+#toast button{border-color:currentColor;flex:none}
+#cp{width:100%;height:130px;background:var(--bg);border:1px solid var(--mut);padding:10px}
+@media(max-width:600px){.row,.hd{grid-template-columns:minmax(0,1fr) 5.6rem 5.4rem;gap:8px}.row .s{font-size:17px}}
+</style>
+<section id="setup" class="w" hidden><h2>Kurulum</h2>
+<p>Bu sayfa özel linkle açılır. Sana gönderilen bir link varsa onu eksiksiz aç. Listeyi ilk kez kuruyorsan:</p>
+<ol><li><label for="pid">Firebase proje kimliği (Project ID)</label><label><input id="pid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ayza-fiyat-12345"></label></li>
+<li>Bu kuralları Firebase'de <b>Firestore Database → Rules</b> bölümüne yapıştırıp <b>Publish</b> de. Bu iş için açtığın yeni projede yap; var olan kuralların yerine geçer.<pre id="rules"></pre><button id="cr">Kuralları kopyala</button></li>
+<li><b>ayza-fiyat-verisi.json</b> dosyasını seç.<label><input id="file" type="file" accept=".json,application/json" style="padding:8px"></label></li>
+<li><button class="pri" id="go">Kur ve listeyi aç</button><p id="msg" role="status"></p></li></ol></section>
+<section id="done" class="w" style="padding-block:24px;background:var(--tint)" hidden><b>Liste hazır. İkinizin kullanacağı link:</b><p id="lnk" style="overflow-wrap:anywhere"></p><div class="btns"><button class="pri" id="cl">Linki kopyala</button><button id="cx">Kapat</button></div><p class="note">Bu linke sahip olan herkes maliyetleri görür ve değiştirir. Kaybetmemek için bir yere kaydet.</p></section>
+<main class="w"><div class="bar"><span id="cnt" role="status"></span><button id="add" hidden>Ürün ekle</button></div>
+<div id="new"></div>
+<div class="hd"><span>Ürün</span><span class="num">Site</span><span class="num">Pazaryeri</span></div>
+<div id="list"></div>
+<p class="note" style="padding-bottom:90px">KDV dahil TL. <span id="st" role="status">Yükleniyor…</span> <button id="bk" hidden>Yedek indir</button></p></main>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i);
+const F=[['e','Site'],['t','Trendyol'],['a','Amazon'],['h','Hepsiburada'],['c','Çiçeksepeti'],['o','Eski satış fiyatı'],['m','Maliyet']];
+const C={kutu:'Kutular',mini:'Mini setler',tek:'Tekil ürünler'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ok=v=>typeof v==='number'&&isFinite(v);
+const tl=v=>ok(v)?v.toLocaleString('tr-TR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' TL':'–';
+const norm=s=>String(s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘'“”"]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let conn=null,seq=0,live=false,over={},cat='',open=null,edit=null,busy=false,tt;
+const IDS=/^[A-Za-z][A-Za-z0-9_]{0,60}$/;
+const clean=(x,id)=>{const p={id,n:typeof x.n==='string'&&x.n?x.n:'Adsız ürün',k:Object.hasOwn(C,x.k)?x.k:'tek'};for(const[f]of F)p[f]=ok(x[f])?x[f]:null;if(ok(x.u))p.u=x.u;if(Array.isArray(x.s))p.s=x.s.filter(i=>Array.isArray(i)&&typeof i[0]==='string'&&ok(i[1]));if(p.s&&!p.s.length)delete p.s;if(typeof x.z==='string')p.z=x.z;return p};
+const items=()=>Object.values(over).sort((a,b)=>a.n.localeCompare(b.n,'tr'));
+const url=(c,q='')=>`https://firestore.googleapis.com/v1/projects/${c.p}/databases/(default)/documents/liste/${c.k}${q}`;
+async function call(c,q,o={}){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+ try{const r=await fetch(url(c,q),{...o,signal:ac.signal,cache:'no-store'});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error?.message||'');e.status=r.status;throw e}return j}finally{clearTimeout(t)}}
+const parse=j=>{const o={};for(const id in j.fields||{})if(IDS.test(id))try{o[id]=clean(JSON.parse(j.fields[id].stringValue),id)}catch{}return o};
+function found(){const w=norm($('q').value).split(' ').filter(Boolean),A=[],B=[];
+ for(const p of items()){if(cat&&p.k!==cat)continue;const n=norm(p.n);
+  if(w.every(x=>n.includes(x))){A.push([p]);continue}
+  const c=(p.s||[]).find(([t])=>w.every(x=>norm(t).includes(x)));if(c)B.push([p,c[0]])}
+ return A.concat(B)}
+function pz(p){const v=['t','a','h','c'].map(f=>p[f]).filter(ok);if(!v.length)return'–';const a=Math.min(...v),b=Math.max(...v);return a===b?tl(a):tl(a)+'+'}
+function form(p){return `<form data-id="${esc(p.id||'')}"><label class="full">Ürün adı<input id="f-n" name="n" required maxlength="120" value="${esc(p.n||'')}"></label>${F.map(([f,l])=>`<label>${l}<input id="f-${f}" name="${f}" inputmode="decimal" value="${ok(p[f])?String(p[f]).replace('.',','):''}"></label>`).join('')}<label>Grup<select id="f-k" name="k">${Object.entries(C).map(([k,l])=>`<option value="${k}"${p.k===k?' selected':''}>${l}</option>`).join('')}</select></label><div class="btns full"><button class="pri">Kaydet</button><button type="button" data-x="cancel">Vazgeç</button>${over[p.id]?`<button type="button" data-x="reset">Ürünü sil</button>`:''}</div></form>`}
+function detail(p){if(edit===p.id)return form(p);let s='';
+ if(p.s){const sum=p.s.reduce((a,x)=>a+x[1],0),d=sum-p.e;
+ s=`<div><h3>Set içeriği</h3><table><tbody>${p.s.map(x=>`<tr><td>${esc(x[0])}</td><td class="num">${tl(x[1])}</td></tr>`).join('')}</tbody><tfoot><tr><td>Tekil toplam</td><td class="num">${tl(sum)}</td></tr><tr><td>Set fiyatı</td><td class="num">${tl(p.e)}</td></tr>${ok(p.e)&&d>0?`<tr><td>Sette avantaj</td><td class="num">${tl(d)}</td></tr>`:''}</tfoot></table><p class="note">İçerik fiyatları Ağustos 2026 listesindendir.${p.z?' '+esc(p.z):''}</p></div>`}
+ return `<div class="d"><div class="btns"><button class="pri" data-x="copy">Fiyatı kopyala</button>${p.s?'<button data-x="copys">İçeriğiyle kopyala</button>':''}${live?'<button data-x="edit">Düzenle</button>':''}</div><div id="cpw"></div><div class="two"><div><h3>Fiyatlar</h3><table>${F.map(([f,l])=>`<tr><td>${l}</td><td class="num">${tl(p[f])}</td></tr>`).join('')}</table>${p.u?`<p class="note">Güncellendi: ${new Date(p.u).toLocaleDateString('tr-TR')}</p>`:''}</div>${s}</div></div>`}
+function render(){const r=found(),all=items();
+ $('tabs').innerHTML=[['','Tümü'],...Object.entries(C)].map(([k,l])=>`<button data-k="${k}" aria-pressed="${cat===k}">${l} ${k?all.filter(p=>p.k===k).length:all.length}</button>`).join('');
+ $('cnt').textContent=r.length+' ürün';$('add').hidden=!live;
+ $('new').innerHTML=edit==='new'?form({k:'tek'}):'';
+ $('list').innerHTML=r.map(([p,c])=>`<div class="it${open===p.id?' open':''}" data-id="${esc(p.id)}"><button class="row" aria-expanded="${open===p.id}"><span><b>${esc(p.n)}</b>${c?`<small>İçinde: ${esc(c)}</small>`:''}</span><span class="num s">${tl(p.e)}</span><span class="num p">${pz(p)}</span></button>${open===p.id?detail(p):''}</div>`).join('')||'<p>Bu aramayla eşleşen ürün yok. Daha kısa bir kelime dene.</p>'}
+function toast(m,undo){clearTimeout(tt);const t=$('toast');t.textContent='';const s=document.createElement('span');s.textContent=m;t.append(s);
+ if(undo){const b=document.createElement('button');b.textContent='Geri al';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?9000:3500)}
+async function put(id,body,msg,undoable=true){if(busy||!conn)return;busy=true;seq++;const prev=over[id];
+ try{await call(conn,'?updateMask.fieldPaths='+id+'&currentDocument.exists=true',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:body?{[id]:{stringValue:JSON.stringify(body)}}:{}})});
+  if(body)over[id]=clean(body,id);else delete over[id];if(!undoable&&edit){}else edit=null;seq++;busy=false;keep();if(!edit)render();toast(msg,undoable?()=>put(id,prev||null,'Geri alındı',false):null)}
+ catch(e){seq++;busy=false;toast(e.status===403?'Kaydedilmedi: Firebase kuralları izin vermiyor.':'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.')}}
+async function copy(p,full){const x=p.n+'\n'+(full?p.s.map(i=>'• '+i[0]).join('\n')+'\n':'')+'Fiyat: '+tl(p.e);
+ try{await navigator.clipboard.writeText(x);toast('Kopyalandı')}catch{const w=$('cpw');w.innerHTML='<textarea id="cp" aria-label="Kopyalanacak metin" readonly></textarea>';$('cp').value=x;$('cp').select();toast('Metni seçtim, buradan kopyalayabilirsin')}}
+$('q').oninput=()=>{if(edit)return;open=null;render();if(found().length===1){open=found()[0][0].id;render()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!edit){cat=b.dataset.k;open=null;render()}else if(edit)toast('Önce düzenlemeyi kaydet ya da vazgeç.')};
+$('add').onclick=()=>{if(edit)return toast('Önce düzenlemeyi kaydet ya da vazgeç.');edit='new';render();$('f-n').focus()};
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.closest('.it'),id=it&&it.dataset.id,x=b.dataset.x;
+ if(b.classList.contains('row')){if(edit)return toast('Önce düzenlemeyi kaydet ya da vazgeç.');open=open===id?null:id;render();[...document.querySelectorAll('.it')].find(i=>i.dataset.id===id)?.firstElementChild.focus({preventScroll:true});return}
+ if(x==='cancel'){edit=null;return render()}
+ const p=items().find(i=>i.id===id);if(!p)return;
+ if(x==='copy')copy(p);if(x==='copys')copy(p,1);if(x==='edit'&&edit)return toast('Önce düzenlemeyi kaydet ya da vazgeç.');if(x==='edit'){edit=id;render();$('f-e').focus()}
+ if(x==='reset')put(id,null,'Ürün silindi')});
+document.querySelector('main').addEventListener('submit',e=>{e.preventDefault();const f=e.target,o={n:f.elements.n.value.trim(),k:f.elements.k.value,u:Date.now()};if(!o.n)return toast('Ürün adı yaz.');
+ for(const[k,l]of F){let v=f.elements[k].value.replace(/\s|TL|₺/gi,'');if(!v){o[k]=null;continue}
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
+  if(!/^\d+(\.\d{1,2})?$/.test(v)){toast(l+' için geçerli bir fiyat yaz.');return f.elements[k].focus()}o[k]=+v}
+ {const old=over[f.dataset.id];put(f.dataset.id||'y'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{...old,...o},'Kaydedildi')}});
+$('q').addEventListener('focus',()=>{if(edit)toast('Önce düzenlemeyi kaydet ya da vazgeç.')});
+const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const keep=()=>LS.set('ayza-'+conn.k,JSON.stringify(over));
+const readHash=()=>{const m=location.hash.match(/^#([a-z0-9-]{4,40})\.([a-f0-9]{40})$/);return m&&{p:m[1],k:m[2]}};
+async function load(){if(!conn||busy)return;const q=++seq,c=conn;
+ try{const o=parse(await call(c,''));if(q!==seq||c!==conn)return;const ch=JSON.stringify(o)!==JSON.stringify(over);over=o;live=true;keep();const t=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});$('st').textContent='Güncel, son kontrol '+t+'.';$('bk').hidden=false;if(!edit&&(ch||$('add').hidden))render()}
+ catch(e){if(q!==seq)return;$('st').textContent=e.status===403||e.status===404?'Liste bulunamadı ya da link eksik. Linki baştan sona kopyaladığından emin ol.':'Bağlantı yok; bu cihazdaki son hâli gösteriliyor.'}}
+function show(on){$('setup').hidden=on;document.querySelector('main').hidden=!on;$('q').hidden=$('tabs').hidden=!on}
+function boot(){conn=readHash();edit=null;open=null;live=false;over={};show(!!conn);if(!conn)return;
+ try{const o=JSON.parse(LS.get('ayza-'+conn.k)||'{}');for(const i in o)if(IDS.test(i))over[i]=clean(o[i],i)}catch{}
+ render();load()}
+let key=LS.get('ayza-kurulum');if(!/^[a-f0-9]{40}$/.test(key||'')){key=[...crypto.getRandomValues(new Uint8Array(20))].map(x=>x.toString(16).padStart(2,'0')).join('');LS.set('ayza-kurulum',key)}
+$('rules').textContent=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /liste/${key} {
+      allow get, create, update: if true;
+    }
+  }
+}`;
+const clip=async(x,el)=>{try{await navigator.clipboard.writeText(x);toast('Kopyalandı')}catch{getSelection().selectAllChildren(el);toast('Metni seçtim, buradan kopyalayabilirsin')}};
+$('cr').onclick=()=>clip($('rules').textContent,$('rules'));
+$('cl').onclick=()=>clip(location.href,$('lnk'));$('cx').onclick=()=>$('done').hidden=true;
+$('go').onclick=async()=>{const m=$('msg'),p=$('pid').value.trim(),f=$('file').files[0];
+ if(!/^[a-z0-9-]{4,40}$/.test(p))return m.textContent='Proje kimliğini Firebase’de göründüğü gibi yaz (küçük harf, rakam ve tire).';
+ if(!f)return m.textContent='Fiyat verisi dosyasını seç.';
+ let d;try{d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.length||!d.every(x=>x&&IDS.test(x.id)))throw 0}catch{return m.textContent='Bu dosya fiyat verisi değil. ayza-fiyat-verisi.json dosyasını ya da indirdiğin yedeği seç.'}
+ $('go').disabled=true;m.textContent='Kuruluyor…';const c={p,k:key},fields={};for(const x of d)fields[x.id]={stringValue:JSON.stringify(clean(x,x.id))};
+ try{await call(c,'?currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})}).catch(e=>{if(e.status!==409)throw e});
+  m.textContent='';location.hash=p+'.'+key;$('lnk').textContent=location.href;$('done').hidden=false}
+ catch(e){m.textContent=e.status===403?'Firebase izin vermedi. Firestore’un açık olduğundan ve 2. adımdaki kuralları yayınladığından emin ol; yeni kuralların oturması bir dakika sürebilir.':e.status===404?'Veritabanı bulunamadı. Firebase’de Firestore Database → Create database ile aç.':'Bağlanılamadı. Proje kimliğini ve internetini kontrol et. '+(e.message||'')}
+ $('go').disabled=false};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items(),null,1)],{type:'application/json'}));a.download='ayza-fiyat-yedek-'+new Date().toLocaleDateString('sv')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+addEventListener('hashchange',boot);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},30000);
+boot();
+}</script></body></html>
